@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blockchain Transaction Demo - Ayush Bhat</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: white;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Payment Receipt Card */
+        .receipt {
+            background: linear-gradient(145deg, #1e3a5f, #0d2137);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 2px solid #00d4ff;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+        }
+
+        .receipt h2 {
+            color: #00d4ff;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .transaction-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .detail-box {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .detail-box .label {
+            color: #aaa;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .detail-box .value {
+            color: #00ff88;
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+
+        .amount {
+            text-align: center;
+            font-size: 3rem;
+            color: #00ff88;
+            margin: 20px 0;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+        }
+
+        .status {
+            text-align: center;
+            padding: 10px 20px;
+            background: #00ff88;
+            color: #1a1a2e;
+            border-radius: 25px;
+            display: inline-block;
+            font-weight: bold;
+            margin: 0 auto;
+            display: block;
+            width: fit-content;
+        }
+
+        /* Refund Policy */
+        .refund-policy {
+            background: rgba(255, 100, 100, 0.1);
+            border: 2px solid #ff6b6b;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .refund-policy h3 {
+            color: #ff6b6b;
+            margin-bottom: 15px;
+        }
+
+        .refund-policy ul {
+            list-style: none;
+        }
+
+        .refund-policy li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .refund-policy li::before {
+            content: "⚠️";
+            position: absolute;
+            left: 0;
+        }
+
+        .timer {
+            color: #ff6b6b;
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        /* Blockchain Stats */
+        .blockchain-stats {
+            background: linear-gradient(145deg, #2d1b4e, #1a1a2e);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            border: 2px solid #9d4edd;
+        }
+
+        .blockchain-stats h3 {
+            color: #9d4edd;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .coin-count {
+            font-size: 4rem;
+            color: #ffd700;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+            margin: 20px 0;
+        }
+
+        .blockchain-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #9d4edd;
+            padding: 10px 20px;
+            border-radius: 25px;
+            margin-top: 15px;
+        }
+
+        .verified {
+            color: #00ff88;
+        }
+
+        .hash {
+            font-family: monospace;
+            background: rgba(255,255,255,0.1);
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            word-break: break-all;
+            margin-top: 15px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            color: #666;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .live-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background: #00ff88;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🔗 Blockchain Transaction System</h1>
+            <p>Secure • Transparent • Decentralized</p>
+        </header>
+
+        <!-- Payment Receipt -->
+        <div class="receipt">
+            <h2>💰 Payment Receipt</h2>
+            
+            <div class="transaction-details">
+                <div class="detail-box">
+                    <div class="label">From (Sender)</div>
+                    <div class="value">A***U S****A</div>
+                </div>
+                <div class="detail-box">
+                    <div class="label">To (Recipient)</div>
+                    <div class="value">A***H B**T</div>
+                </div>
+            </div>
+
+            <div class="amount">₹ 2,000</div>
+
+            <div class="status">✓ Transaction Confirmed</div>
+
+            <div class="hash">
+                Tx Hash: 0x7f9a2b8c4d5e6f1a3b2c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5
+            </div>
+        </div>
+
+        <!-- Refund Policy -->
+        <div class="refund-policy">
+            <h3>📋 Refund Policy</h3>
+            <ul>
+                <li>Refund requests must be submitted within <strong>48 hours</strong> of transaction</li>
+                <li>After 48 hours, no refund requests will be accepted</li>
+                <li>Refunds will be processed within 5-7 business days</li>
+                <li>Transaction hash cannot be altered once confirmed</li>
+            </ul>
+            <div class="timer">
+                ⏰ Time Remaining: 4days
+            </div>
+        </div>
+
+        <!-- Blockchain Stats -->
+        <div class="blockchain-stats">
+            <h3>📊 Total Coins Sold</h3>
+            <div class="coin-count">893,628</div>
+            <p>Coins have been sold using blockchain technology</p>
+            
+            <div class="blockchain-badge">
+                <span class="live-indicator"></span>
+                <span>Live on Blockchain</span>
+            </div>
+
+            <div class="hash">
+                Block #: 15,847,293 | Network: Ethereum Testnet
+            </div>
+
+            <div style="margin-top: 20px;" class="verified">
+                ✓ Verified by Multiple Nodes
+            </div>
+        </div>
+
+        <!-- Seller Info -->
+        <div style="text-align: center; margin-top: 30px; padding: 20px; background: rgba(255,255,255,0.05); border-radius: 10px;">
+            <h4 style="color: #00d4ff; margin-bottom: 10px;">👤 Seller Information</h4>
+            <p><strong>Ayush Bhat</strong> - Verified Seller</p>
+            <p style="color: #aaa; font-size: 0.9rem;">Seller Rating: ⭐⭐⭐⭐⭐ (5 transactions)</p>
+        </div>
+
+        <footer>
+            <p>🔒 This is a demonstration project for educational purposes</p>
+            <p>Blockchain-based Coin Sale System</p>
+        </footer>
+    </div>
+</body>
+</html>
